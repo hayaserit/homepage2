@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3:4 Aspect Layout - Fixed</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* 背景は真っ黒に */
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .game-screen {
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            /* ここが重要！画面の高さに合わせて横幅を自動計算します */
+            max-width: calc(100vh * 1.333); 
+            
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #111; /* 画像がない時の枠の色 */
+            
+            /* image_911cda.pngで見えていた薄い枠線を再現 */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 画像パスを自分のファイル名に合わせてください */
+        .img1 { background-image: url('image1.jpg'); }
+        .img2 { background-image: url('image2.jpg'); }
+
+        /* --- スマホ設定 --- */
+        @media (max-width: 768px) {
+            body { overflow: hidden; }
+            .container {
+                height: 100vh;
+                justify-content: center;
+            }
+            .game-screen {
+                /* スマホでは2枚並べるためにサイズ調整 */
+                max-width: 95vw; 
+                height: 45vh; /* 画面に2枚収まるくらいの高さ */
+                aspect-ratio: auto; /* スマホはコンテンツ優先で解除してもOK */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1枚目 -->
+        <div class="game-screen img1"></div>
+        <!-- 2枚目 -->
+        <div class="game-screen img2"></div>
+    </div>
+
+</body>
+</html>
