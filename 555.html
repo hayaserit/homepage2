@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fixed Layout Final</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            width: 100%;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* これで中央に揃える */
+            width: 100%;
+        }
+
+        .game-screen {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            /* PCでの横幅を「画面高さの4:3分」に固定 */
+            width: calc(100vh * 4 / 3); 
+            max-width: 100%; /* 画面よりデカくなるのを防ぐ */
+        }
+
+        /* 1枚目：高さフル画面 */
+        .img1 {
+            background-image: url('image1.jpg');
+            background-color: #222;
+            height: 100vh;
+        }
+
+        /* 2枚目：横幅は1枚目と同じ、高さだけ短い */
+        .img2 {
+            background-image: url('image2.jpg');
+            background-color: #333;
+            height: 45vh; /* スマホで見るときの「余り」を想定した長さ */
+        }
+
+        /* --- スマホ専用（スクロール固定） --- */
+        @media (max-width: 768px) {
+            html, body {
+                height: 100svh;
+                overflow: hidden;
+                position: fixed;
+            }
+            .container {
+                height: 100dvh;
+            }
+            .game-screen {
+                width: 100%; /* スマホでは横幅いっぱい */
+            }
+            .img1 {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+            .img2 {
+                flex-grow: 1; /* 残りを埋める */
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="game-screen img1"></div>
+        <div class="game-screen img2"></div>
+    </div>
+
+</body>
+</html>
